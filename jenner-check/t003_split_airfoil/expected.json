@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T13:16:54.929590Z",
+  "_captured_run_id": "r_ab5ea2650e344fa193272e7b1cfac92e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAIN has 64 observations and 7 variables.",
+    "NOTE: The data set WORK.TEST has 16 observations and 7 variables.",
+    "NOTE: PROCEDURE MEANS used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

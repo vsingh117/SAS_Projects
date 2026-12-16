@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_fastclus_wholesale",
+  "source_file": "ClusterDemo.sas",
+  "source_blob_sha": "446cb9046b23ce138651d5716cca28326ce2b9b9",
+  "source_commit": "fd9ecab983538d07e31f920d641dc7da00620557",
+  "notes": "PROC UNIVARIATE, outlier-trim DATA step, PROC FASTCLUS (5 clusters) and PROC FREQ region*cluster. The PROC IMPORT of a local xls is replaced by a 60-row stand-in in autoexec.sas; everything after it is unchanged."
+}

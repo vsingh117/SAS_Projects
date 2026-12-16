@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the hsb2 file the script reads (60 rows, same columns) */
+4          data hsb2;
+5          input female read write science;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.HSB2 has 60 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         data logit;
+71         set work.hsb2;
+72         honcomp = (write >= 60);
+73         run;
+
+NOTE: There were 60 observations read from the data set WORK.HSB2.
+NOTE: The data set WORK.LOGIT has 60 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+74
+75         proc print data=logit(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.LOGIT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         proc logistic data=logit descending;
+78         model honcomp = female read science;
+79         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

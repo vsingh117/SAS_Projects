@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_logit_hsb2",
+  "source_file": "Logit.sas",
+  "source_blob_sha": "e5de82b8b46ca061f6d01a34bf5fdb66304fa8cd",
+  "source_commit": "fd9ecab983538d07e31f920d641dc7da00620557",
+  "notes": "PROC LOGISTIC on hsb2 (honcomp from write>=60). Original reads a local hsb2 dataset; autoexec supplies a 60-row stand-in with the same columns; script.sas differs only in the SET path (work.hsb2)."
+}
