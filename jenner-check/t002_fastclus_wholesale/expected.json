@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T13:16:54.928698Z",
+  "_captured_run_id": "r_a3ecfeb4bdd541a59e330c45e33d184f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.MOD_WSCUST has 45 observations and 8 variables.",
+    "NOTE: The data set WORK.CLUST has 45 observations and 10 variables.",
+    "NOTE: PROCEDURE FASTCLUS used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

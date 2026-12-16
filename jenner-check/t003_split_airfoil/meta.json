@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_split_airfoil",
+  "source_file": "Regression.sas",
+  "source_blob_sha": "44b5ba217dc43b681af4fc3416e5f664e1281ffd",
+  "source_commit": "fd9ecab983538d07e31f920d641dc7da00620557",
+  "notes": "PROC SURVEYSELECT 80/20 split, train/test, PROC UNIVARIATE, hold-out squared error and PROC MEANS. The local-xlsx PROC IMPORT is replaced by an 80-row stand-in in autoexec.sas; the PROC REG step is not part of this bundle. Split is random (no seed), so only counts are pinned."
+}

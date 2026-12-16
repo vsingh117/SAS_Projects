@@ -1,0 +1,69 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the wholesale_customers sheet the script imports (60 rows, same columns) */
+4          data wscust;
+5          input channel region fresh milk grocery frozen detergents_paper delicassen;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.WSCUST has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc print data=wscust;run;
+
+NOTE: There were 60 observations read from the data set WORK.WSCUST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         proc univariate data=wscust normal plot;
+73         var milk detergents_paper frozen;
+74         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.33 seconds
+      
+
+75
+76
+77         data mod_wscust; set wscust;
+78         if milk > 15000 then delete;
+79         if detergents_paper > 10000 then delete;
+80         if frozen > 8000 then delete;
+81         run;
+
+NOTE: There were 60 observations read from the data set WORK.WSCUST.
+NOTE: The data set WORK.MOD_WSCUST has 45 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+82
+83
+84         proc fastclus data=mod_wscust maxclusters=5 out=clust  MAXITER=20;
+85         var frozen milk detergents_paper  ;
+86         run;
+NOTE: The data set WORK.CLUST has 45 observations and 10 variables.
+NOTE: PROCEDURE FASTCLUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc freq data=Clust;
+89            tables region*Cluster;
+90         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

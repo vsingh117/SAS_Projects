@@ -1,0 +1,138 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the Airfoil sheet the script imports (80 rows, same columns) */
+4          data airfoil;
+5          input Frequency Angle Chord_length Velocity thickness Sound_level;
+6          datalines;
+87         ;
+88         run;
+
+NOTE: The data set WORK.AIRFOIL has 80 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         proc print data=airfoil(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.AIRFOIL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92
+93         proc surveyselect data=airfoil
+94         samprate=0.8
+95         out=sample
+96         outall method=srs;
+97         run;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         proc print data=sample;run;
+
+NOTE: There were 80 observations read from the data set WORK.SAMPLE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        data train;
+102        set sample;
+103        if(selected=1) then output;
+104        run;
+
+NOTE: There were 80 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.TRAIN has 64 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106
+107        proc print data=train;run;
+
+NOTE: There were 64 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        data test;
+110        set sample;
+111        if(selected=0) then output;
+112        run;
+
+NOTE: There were 80 observations read from the data set WORK.SAMPLE.
+NOTE: The data set WORK.TEST has 16 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114
+115        proc print data=test;run;
+
+NOTE: There were 16 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117
+118        proc univariate data=train normal plot;
+119        var Frequency Angle Chord_length Velocity thickness Sound_level;
+120        run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.65 seconds
+      cpu time            0.63 seconds
+      
+
+121
+122
+123
+124        data mod_test; set test;
+125        y_bar = 132.35191 + (-0.00129 * Frequency) + (-0.39951*Angle) + (-34.71085*Chord_length) + (0.10210 * Velocity) + (-138.56415 * thickness);
+126        Predicted_err = ((Sound_level -y_bar)**2); run;
+
+NOTE: There were 16 observations read from the data set WORK.TEST.
+NOTE: The data set WORK.MOD_TEST has 16 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+127
+128        proc print data=mod_test;run;
+
+NOTE: There were 16 observations read from the data set WORK.MOD_TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130
+131        proc means data=mod_test Mean;
+132        var Predicted_err;run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134
+135
+136

@@ -1,0 +1,83 @@
+                                                   The Jenner System            13:16 Wednesday, December 16, 2026     1
+
+                                  Obs    female    read    WRITE    science    honcomp
+
+                                    1       0       41       57        39         0
+                                    2       0       55       56        54         0
+                                    3       1       36       62        59         1
+                                    4       0       49       49        55         0
+                                    5       1       70       81        68         1
+                                    6       0       42       57        44         0
+                                    7       1       74       71        48         1
+                                    8       1       46       69        67         1
+                                    9       1       66       75        59         1
+                                   10       0       63       59        34         0
+
+
+                                                   The Jenner System            13:16 Wednesday, December 16, 2026     2
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.LOGIT      
+                                      Response Variable          honcomp         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile            
+                                           Probability modeled is honcomp='1'   
+
+                                        Ordered Value  honcomp   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      32
+                                                    2  0                      28
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                84.911                    44.277
+                                  SC                 87.005                    52.654
+                                  -2 Log L           82.911                    36.277
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     46.6342         3      <.0001
+                                   Score                32.0329         3      <.0001
+                                   Wald                 14.0893         3      0.0028
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1  -20.4317          5.6859          12.9123      0.0003
+                       female            1    3.0532          1.1020           7.6765      0.0056
+                       read              1    0.2498          0.0678          13.5662      0.0002
+                       science           1    0.1161          0.0463           6.2781      0.0122
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  female            21.182         2.443       183.640
+                                  read               1.284         1.124         1.466
+                                  science            1.123         1.026         1.230
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      94.2  Somers' D     0.884
+                             Percent Discordant       5.8  Gamma         0.884
+                             Percent Tied             0.0  Tau-a         0.447
+                             Pairs                    896  c             0.942
+
